@@ -1,44 +1,12 @@
-/* ------ GLOBAL ------*/
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
-  color: #003641;
-}
-
-/* ------ HEADER ------ */
-.top-bar {
-  background: #003641;
-  color: #fff;
-  display: flex;
-  justify-content: space-between;
-  padding: 0.5rem 2rem;
-  font-size: 0.7rem;
-}
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  position: relative;
-}
-
-.logo img { max-width: 150px; height: auto; display: block; }
-.logo {margin-left: 2rem; padding-top: 20px }
 
 /* --- Icons (login, cart etc.) --- */
-.icon-link {
-  font-size: 1.4rem; color: white;
-  text-decoration: none; transition: color .3s ease;
-  cursor: pointer;
+.top-bar .icon-link {
+  color: white;
 }
-.icon-link:hover { color: grey; }
 
-.product-image { position: relative; }
-.product-image img {
-  width: 300px; max-width: 100%;
-  height: auto; display: block; object-fit: contain; }
+.top-bar .icon-link:hover {
+  color: grey;
+}
 
 
 /* ---------- Layout frame ---------- */
@@ -50,17 +18,17 @@ body {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 24px;
+  width: 100%;
+  align-items: start;
 }
 
-.checkout-title{
-  text-align:center;
-  font-size: 2rem;
-  margin: 10px 0 24px;
-  color:#003641;
+.logo {
+  margin-left: 2rem;
+  padding: 18px 0 6px;
 }
 
-.logo{ padding: 18px 0 6px; }
-.logo a{ display:inline-block; }
+  .logo a {
+  display:inline-block; }
 
 /* ---------- Card ---------- */
 
@@ -157,18 +125,19 @@ body {
   border-right:1px solid #e0e6ea;
   padding-right:20px;
 }
-.pay-grid > .panel:nth-of-type(3){
-  border-left:1px solid #e0e6ea;
-  padding-left:20px;
-}
 
-/* Shipping method checkboxes */
+/* Shipping method */
 .ship-option{ display:flex; gap:10px; align-items:flex-start; margin:8px 0; }
 .ship-option input{ margin-top:3px; }
 .ship-text small{ margin-left:6px; color:#546e7a; }
 
 /* Payment fields */
 .card-logos{ font-size:1.6rem; color:#003641; display:flex; gap:10px; margin-bottom:10px; }
+
+.field {
+  display: block;
+  margin-bottom: 0.75rem;
+}
 .field input{
   width:100%; padding:.6rem .75rem;
   border:1px solid #b0bec5; border-radius:6px;
@@ -176,12 +145,30 @@ body {
 .row-2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 
 .btn-primary{
-  background:#003641; color:#fff;
-  border:none; border-radius:20px;
-  padding:.20rem 1.2rem; cursor:pointer; margin-top:15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background:#003641;
+  color:#fff;
+  border:none;
+  border-radius:20px;
+  padding: 0.75rem 1.2rem;
+  cursor:pointer;
+  margin-top:1rem;
   text-decoration: none;
+  font-weight: bold;
 }
 .btn-primary:hover{ color: grey; }
+
+.demo-note {
+  font-size: 0.85rem;
+  color: #546e7a;
+  background: #f4f6f7;
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+}
 
 /* ------ Responsive ------*/
 @media (max-width: 960px){
@@ -196,8 +183,5 @@ body {
   .pay-grid > .panel:nth-of-type(1),
   .pay-grid > .panel:nth-of-type(2){
     border-right:none; padding-right:0;
-  }
-  .pay-grid > .panel:nth-of-type(3){
-    border-left:none; padding-left:0;
   }
 }

@@ -76,3 +76,23 @@
 .btn-checkout:hover{ background:#02505e; }
 
 html:has(.cart-overlay:target){ overflow: hidden; }
+
+@media (max-width: 480px) {
+  .cart-panel {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .cart-item {
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  .cart-item__img {
+    width: 100%;
+  }
+
+  .cart-item__controls {
+    flex-wrap: wrap;
+  }
+}
